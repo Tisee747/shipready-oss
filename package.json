@@ -1,0 +1,83 @@
+{
+  "name": "shipready",
+  "version": "0.2.0-alpha.1",
+  "private": true,
+  "description": "Local-first pre-launch release checklist CLI for web applications: deterministic user journeys, browser health, accessibility, passive configuration checks, and redacted offline reports.",
+  "keywords": [
+    "pre-launch",
+    "qa",
+    "playwright",
+    "accessibility",
+    "axe-core",
+    "release-gate",
+    "cli"
+  ],
+  "author": "Tisee747",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tisee747/shipready-oss.git"
+  },
+  "homepage": "https://github.com/Tisee747/shipready-oss#readme",
+  "bugs": {
+    "url": "https://github.com/Tisee747/shipready-oss/issues"
+  },
+  "type": "module",
+  "bin": {
+    "shipready": "./dist/src/cli/mvp.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "shipready": "node dist/src/cli/mvp.js",
+    "demo": "npm run build && node dist/src/demo.js",
+    "prepack": "npm run build",
+    "test:mvp": "npm run build && node --test dist/tests/mvp.test.js",
+    "test": "npm run build && node --test dist/tests/sr001-workspace.test.js dist/tests/mvp.test.js tests/acceptance-hardening.test.mjs",
+    "verify:report": "node scripts/verify-report.mjs",
+    "verify:notices": "node scripts/verify-notices.mjs"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "files": [
+    "dist/src/cli/mvp.js",
+    "dist/src/mvp/browser.js",
+    "dist/src/mvp/config.js",
+    "dist/src/mvp/lighthouse-worker.js",
+    "dist/src/mvp/lighthouse.js",
+    "dist/src/mvp/network.js",
+    "dist/src/mvp/process-cleanup.js",
+    "dist/src/mvp/report.js",
+    "dist/src/mvp/runner.js",
+    "dist/src/sr001/run-controls.js",
+    "dist/src/sr001/workspace-paths.js",
+    "examples/crud-journey.config.json",
+    "examples/login.config.json",
+    "examples/shipready.config.json",
+    "docs/MVP_USAGE.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dependencies": {
+    "axe-core": "4.14.0",
+    "playwright": "1.65.0"
+  },
+  "peerDependencies": {
+    "lighthouse": "13.6.0",
+    "puppeteer-core": "25.17.0"
+  },
+  "peerDependenciesMeta": {
+    "lighthouse": {
+      "optional": true
+    },
+    "puppeteer-core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0",
+    "puppeteer-core": "25.17.0",
+    "typescript": "7.0.2"
+  }
+}

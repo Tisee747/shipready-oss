@@ -1,0 +1,36 @@
+# Future Node / TypeScript implementation
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.cache/
+
+# Browser testing and generated reports
+playwright-report/
+test-results/
+shipready-report/
+artifacts/
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Editors / operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal project-local caches, temp, generated artifacts
+/.cache/
+/.local/
+/.tmp/
+/artifacts/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

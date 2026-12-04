@@ -1,0 +1,26 @@
+{
+  "pages": ["/"],
+  "checks": { "axe": true, "mobile": true, "lighthouse": false },
+  "actions": {
+    "allow": true,
+    "testEnvironment": true,
+    "writePaths": ["/api/login", "/api/items", "/api/items/delete"]
+  },
+  "flows": [
+    {
+      "steps": [
+        { "action": "navigate", "path": "/login" },
+        { "action": "fill", "selector": "#username", "env": "SHIPREADY_TEST_USER" },
+        { "action": "fill", "selector": "#password", "env": "SHIPREADY_TEST_PASSWORD" },
+        { "action": "click", "selector": "button[type=submit]" },
+        { "action": "assertUrl", "path": "/items" },
+        { "action": "fill", "selector": "#item-title", "env": "SHIPREADY_TEST_ITEM_TITLE" },
+        { "action": "click", "selector": "#create-item" },
+        { "action": "assertVisible", "selector": ".item-row" },
+        { "action": "click", "selector": "#delete-item" },
+        { "action": "assertVisible", "selector": "#empty-state" }
+      ]
+    }
+  ],
+  "gate": { "required": ["page.1.health", "page.1.axe", "flow.1"], "failOnWarnings": false }
+}

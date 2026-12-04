@@ -1,0 +1,6 @@
+{
+  "pages": ["/"],
+  "checks": { "axe": true, "mobile": true, "lighthouse": false },
+  "limits": { "pages": 5, "requests": 100, "durationMs": 60000, "stepMs": 3000, "requestsPerSecond": 20 },
+  "gate": { "required": ["page.1.health", "page.1.axe"], "failOnWarnings": false }
+}

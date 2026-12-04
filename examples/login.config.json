@@ -1,0 +1,14 @@
+{
+  "pages": ["/"],
+  "checks": { "axe": true, "mobile": true, "lighthouse": false },
+  "actions": { "allow": true, "testEnvironment": true, "writePaths": ["/api/login"] },
+  "flows": [{ "steps": [
+    { "action": "navigate", "path": "/login" },
+    { "action": "fill", "selector": "#username", "env": "SHIPREADY_TEST_USER" },
+    { "action": "fill", "selector": "#password", "env": "SHIPREADY_TEST_PASSWORD" },
+    { "action": "click", "selector": "button[type=submit]" },
+    { "action": "assertUrl", "path": "/dashboard" },
+    { "action": "assertVisible", "selector": "#dashboard" }
+  ] }],
+  "gate": { "required": ["flow.1"] }
+}
